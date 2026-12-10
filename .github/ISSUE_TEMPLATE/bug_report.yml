@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem with PrintCost
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please avoid sharing private customer or personal information."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Enter ...\n2. Change ...\n3. See ..."
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Calculator inputs and expected result
+      description: Include relevant values and expected calculation, if applicable.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+  - type: input
+    id: device
+    attributes:
+      label: Device / operating system
