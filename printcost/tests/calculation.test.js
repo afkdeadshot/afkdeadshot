@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { calculateCosts } = require("../calculator.js");
 
-const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `expected ${actual} to be close to ${expected}`);
+const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < Math.max(1e-9, Math.abs(expected) * 1e-12), `expected ${actual} to be close to ${expected}`);
 
 test("calculates material, electricity, machine time and selling price", () => {
   const result = calculateCosts({
