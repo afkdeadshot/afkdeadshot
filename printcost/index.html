@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free, local-first 3D printing cost and selling-price calculator.">
+  <meta name="theme-color" content="#111827">
+  <title>PrintCost — 3D Printing Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="PrintCost home"><span class="brand-mark">P</span><span>PrintCost</span></a>
+    <span class="header-note">Free · Open source · No sign-up</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">MADE FOR MAKERS</p>
+      <h1>Know what every print <span>really costs.</span></h1>
+      <p class="lede">Estimate material, electricity, machine time and overhead — then set a price that protects your margin. Your numbers stay in this browser.</p>
+    </section>
+    <section class="workspace" aria-label="3D printing cost calculator">
+      <form id="calculator" class="panel inputs">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR PRINT</p><h2>Cost inputs</h2></div><button type="reset" class="text-button" id="reset">Reset</button></div>
+        <div class="field-grid">
+          <label>Currency<select id="currency"><option value="₹">INR (₹)</option><option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option></select></label>
+          <label>Filament price <span class="unit">per kg</span><input id="filamentPrice" type="number" min="0" step="0.01" value="900" required></label>
+          <label>Filament used <span class="unit">grams</span><input id="grams" type="number" min="0" step="0.1" value="85" required></label>
+          <label>Print time <span class="unit">hours</span><input id="hours" type="number" min="0" step="0.1" value="5" required></label>
+          <label>Printer power <span class="unit">watts</span><input id="watts" type="number" min="0" step="1" value="120" required></label>
+          <label>Electricity rate <span class="unit">per kWh</span><input id="electricityRate" type="number" min="0" step="0.01" value="8" required></label>
+          <label>Machine cost <span class="unit">per hour</span><input id="machineRate" type="number" min="0" step="0.01" value="5" required></label>
+          <label>Labour <span class="unit">per print</span><input id="labour" type="number" min="0" step="0.01" value="20" required></label>
+          <label>Other costs <span class="unit">packaging, etc.</span><input id="other" type="number" min="0" step="0.01" value="10" required></label>
+          <label>Failure allowance <span class="unit">%</span><input id="failure" type="number" min="0" max="100" step="0.1" value="5" required></label>
+          <label>Target profit margin <span class="unit">%</span><input id="margin" type="number" min="0" max="99.9" step="0.1" value="35" required></label>
+        </div>
+        <p class="form-hint">Machine cost is your own hourly allowance for wear, maintenance and depreciation. Set it to zero if you don't want to include it.</p>
+      </form>
+      <aside class="panel results" aria-live="polite">
+        <p class="eyebrow">YOUR ESTIMATE</p><h2>Suggested price</h2>
+        <div class="price" id="sellingPrice">₹0.00</div>
+        <p class="muted">Price to achieve your target margin</p>
+        <div class="result-list">
+          <div><span>Filament</span><strong id="materialCost">₹0.00</strong></div>
+          <div><span>Electricity</span><strong id="powerCost">₹0.00</strong></div>
+          <div><span>Machine time</span><strong id="machineCost">₹0.00</strong></div>
+          <div><span>Labour + other</span><strong id="extrasCost">₹0.00</strong></div>
+          <div><span>Failure allowance</span><strong id="failureCost">₹0.00</strong></div>
+          <div class="total"><span>Estimated total cost</span><strong id="totalCost">₹0.00</strong></div>
+        </div>
+        <div class="metrics"><div><span>Profit per print</span><strong id="profit">₹0.00</strong></div><div><span>Target margin</span><strong id="marginLabel">35%</strong></div></div>
+        <button id="copyQuote" class="primary-button" type="button">Copy estimate</button>
+        <p id="copyStatus" class="status" role="status"></p>
+      </aside>
+    </section>
+    <section class="note"><strong>Calculation note</strong><p>Material = grams × filament price ÷ 1,000. Electricity = printer watts ÷ 1,000 × hours × electricity rate. Failure allowance is applied to direct and operating costs. Selling price = total cost ÷ (1 − target margin). This is an estimate; actual power draw and print outcomes vary.</p></section>
+  </main>
+  <footer><span>PrintCost is free and open source.</span><a href="https://github.com/afkdeadshot/afkdeadshot/tree/main/printcost">View source on GitHub</a></footer>
+</body>
+</html>
