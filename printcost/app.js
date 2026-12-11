@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const form = document.querySelector("#calculator");
-  const ids = ["currency","filamentPrice","grams","hours","watts","electricityRate","machineRate","labour","other","failure","margin"];
+  const ids = ["currency","filamentPrice","grams","hours","watts","electricityRate","machineRate","labour","other","failure","margin","quantity"];
   const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
   const output = id => document.getElementById(id);
   const money = value => el.currency.value + value.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -17,7 +17,8 @@
       labour: el.labour.value,
       other: el.other.value,
       failure: el.failure.value,
-      margin: el.margin.value
+      margin: el.margin.value,
+      quantity: el.quantity.value
     });
     output("sellingPrice").textContent = money(result.price);
     output("materialCost").textContent = money(result.material);
@@ -28,6 +29,10 @@
     output("totalCost").textContent = money(result.total);
     output("profit").textContent = money(result.profit);
     output("marginLabel").textContent = result.margin.toFixed(1) + "%";
+    output("batchCost").textContent = money(result.batchTotal);
+    output("batchPrice").textContent = money(result.batchPrice);
+    output("batchProfit").textContent = money(result.batchProfit);
+    output("batchQuantity").textContent = result.quantity.toLocaleString();
     return result;
   }
 
@@ -43,9 +48,12 @@
     const currency = el.currency.value;
     const quote = [
       "PrintCost estimate",
-      "Estimated cost: " + currency + result.total.toFixed(2),
-      "Suggested selling price: " + currency + result.price.toFixed(2),
-      "Estimated profit: " + currency + result.profit.toFixed(2),
+      "Quantity: " + result.quantity,
+      "Estimated cost per print: " + currency + result.total.toFixed(2),
+      "Suggested price per print: " + currency + result.price.toFixed(2),
+      "Estimated batch cost: " + currency + result.batchTotal.toFixed(2),
+      "Suggested batch price: " + currency + result.batchPrice.toFixed(2),
+      "Estimated batch profit: " + currency + result.batchProfit.toFixed(2),
       "Target margin: " + result.margin.toFixed(1) + "%",
       "Calculated with PrintCost — https://github.com/afkdeadshot/afkdeadshot/tree/main/printcost"
     ].join("\n");
