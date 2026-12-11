@@ -8,7 +8,7 @@ I build practical web tools and contribute to open-source JavaScript projects. I
 A browser-based 3D-printing cost calculator that estimates material, electricity, machine time, labour, overhead, and a suggested selling price.
 
 - Built with HTML, CSS, and JavaScript
-- Includes a testable calculation module and automated tests
+- A calculation-module refactor and automated tests are proposed in [PR #1](https://github.com/afkdeadshot/afkdeadshot/pull/1), which is still under review
 - Licensed under MIT
 - [Project documentation](./printcost/README.md)
 
