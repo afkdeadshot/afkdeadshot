@@ -12,8 +12,9 @@ A free, browser-based 3D printing cost calculator. It estimates material, electr
 - Labour, packaging and other per-print costs
 - Failure/waste allowance
 - Target profit margin and suggested selling price
+- Batch quantity with total batch cost, suggested batch price and estimated batch profit
 - INR, USD, EUR and GBP display currencies
-- Copyable estimate
+- Copyable per-print and batch estimate
 - Local-first: calculations run in your browser; no values are sent to a server
 
 ## Calculation
@@ -23,10 +24,11 @@ A free, browser-based 3D printing cost calculator. It estimates material, electr
 - Machine time = print hours × machine hourly allowance
 - Base cost = material + electricity + machine time + labour + other costs
 - Failure allowance = base cost × failure percentage
-- Estimated total = base cost + failure allowance
-- Suggested selling price = estimated total ÷ (1 − target margin)
+- Estimated total per print = base cost + failure allowance
+- Suggested selling price per print = estimated total ÷ (1 − target margin)
+- Batch cost, batch price and batch profit = the corresponding per-print value × batch quantity
 
-The target margin is a share of the selling price, not a markup on cost. For example, a 25% margin means cost is 75% of the selling price.
+The target margin is a share of the selling price, not a markup on cost. For example, a 25% margin means cost is 75% of the selling price. Batch quantity is a whole number of identical prints; the calculator assumes the entered costs apply to each print.
 
 ## Limitations
 
