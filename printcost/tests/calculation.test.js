@@ -51,3 +51,23 @@ test("returns zero selling price when all costs are zero", () => {
   assert.equal(result.total, 0);
   assert.equal(result.price, 0);
 });
+
+test("calculates batch cost, suggested batch price and batch profit", () => {
+  const single = calculateCosts({
+    filamentPrice: 1000, grams: 100, hours: 1, watts: 0,
+    electricityRate: 0, machineRate: 0, labour: 0, other: 0,
+    failure: 0, margin: 20, quantity: 4
+  });
+  closeTo(single.total, 100);
+  closeTo(single.price, 125);
+  closeTo(single.batchTotal, 400);
+  closeTo(single.batchPrice, 500);
+  closeTo(single.batchProfit, 100);
+  assert.equal(single.quantity, 4);
+});
+
+test("defaults invalid batch quantities to one and floors fractions", () => {
+  assert.equal(calculateCosts({ quantity: 0 }).quantity, 1);
+  assert.equal(calculateCosts({ quantity: "invalid" }).quantity, 1);
+  assert.equal(calculateCosts({ quantity: 3.8 }).quantity, 3);
+});

@@ -36,11 +36,12 @@
           <label>Other costs <span class="unit">packaging, etc.</span><input id="other" type="number" min="0" step="0.01" value="10" required></label>
           <label>Failure allowance <span class="unit">%</span><input id="failure" type="number" min="0" max="100" step="0.1" value="5" required></label>
           <label>Target profit margin <span class="unit">%</span><input id="margin" type="number" min="0" max="99.9" step="0.1" value="35" required></label>
+          <label>Batch quantity <span class="unit">identical prints</span><input id="quantity" type="number" min="1" step="1" value="1" required></label>
         </div>
-        <p class="form-hint">Machine cost is your own hourly allowance for wear, maintenance and depreciation. Set it to zero if you don't want to include it.</p>
+        <p class="form-hint">Enter costs for one print. Batch quantity multiplies the per-print estimate for identical prints. Machine cost is your own hourly allowance for wear, maintenance and depreciation.</p>
       </form>
       <aside class="panel results" aria-live="polite">
-        <p class="eyebrow">YOUR ESTIMATE</p><h2>Suggested price</h2>
+        <p class="eyebrow">YOUR ESTIMATE</p><h2>Suggested price per print</h2>
         <div class="price" id="sellingPrice">₹0.00</div>
         <p class="muted">Price to achieve your target margin</p>
         <div class="result-list">
@@ -49,14 +50,20 @@
           <div><span>Machine time</span><strong id="machineCost">₹0.00</strong></div>
           <div><span>Labour + other</span><strong id="extrasCost">₹0.00</strong></div>
           <div><span>Failure allowance</span><strong id="failureCost">₹0.00</strong></div>
-          <div class="total"><span>Estimated total cost</span><strong id="totalCost">₹0.00</strong></div>
+          <div class="total"><span>Estimated cost per print</span><strong id="totalCost">₹0.00</strong></div>
         </div>
         <div class="metrics"><div><span>Profit per print</span><strong id="profit">₹0.00</strong></div><div><span>Target margin</span><strong id="marginLabel">35%</strong></div></div>
+        <div class="result-list batch-results">
+          <div><span>Batch quantity</span><strong id="batchQuantity">1</strong></div>
+          <div><span>Total batch cost</span><strong id="batchCost">₹0.00</strong></div>
+          <div><span>Suggested batch price</span><strong id="batchPrice">₹0.00</strong></div>
+          <div class="total"><span>Estimated batch profit</span><strong id="batchProfit">₹0.00</strong></div>
+        </div>
         <button id="copyQuote" class="primary-button" type="button">Copy estimate</button>
         <p id="copyStatus" class="status" role="status"></p>
       </aside>
     </section>
-    <section class="note"><strong>Calculation note</strong><p>Material = grams × filament price ÷ 1,000. Electricity = printer watts ÷ 1,000 × hours × electricity rate. Failure allowance is applied to direct and operating costs. Selling price = total cost ÷ (1 − target margin). This is an estimate; actual power draw and print outcomes vary.</p></section>
+    <section class="note"><strong>Calculation note</strong><p>Material = grams × filament price ÷ 1,000. Electricity = printer watts ÷ 1,000 × hours × electricity rate. Failure allowance is applied to direct and operating costs. Selling price = total cost ÷ (1 − target margin). Batch totals multiply the per-print figures by the whole-number quantity. This is an estimate; actual power draw and print outcomes vary.</p></section>
   </main>
   <footer><span>PrintCost is free and open source.</span><a href="https://github.com/afkdeadshot/afkdeadshot/tree/main/printcost">View source on GitHub</a></footer>
 </body>
