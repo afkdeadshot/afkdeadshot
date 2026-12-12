@@ -14,7 +14,7 @@ A browser-based 3D-printing cost calculator that estimates material, electricity
 
 ## Open-source contributions
 
-- [Codesnap #159](https://github.com/ProstoAndriuha/codesnap/pull/159) — submitted tests and defensive handling for unsafe and nested redirect URLs. This pull request is open and awaiting maintainer review.
+- [Codesnap #159](https://github.com/ProstoAndriuha/codesnap/pull/159) (merged December 2026): tests and defensive handling for unsafe and nested redirect URLs, prepared with AI assistance.
 
 ## What I'm working on
 
