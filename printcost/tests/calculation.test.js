@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { calculateCosts } = require("../calculator.js");
+const { calculateCosts, validateInput } = require("../calculator.js");
 
 const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) < Math.max(1e-9, Math.abs(expected) * 1e-12), `expected ${actual} to be close to ${expected}`);
 
@@ -70,4 +70,21 @@ test("defaults invalid batch quantities to one and floors fractions", () => {
   assert.equal(calculateCosts({ quantity: 0 }).quantity, 1);
   assert.equal(calculateCosts({ quantity: "invalid" }).quantity, 1);
   assert.equal(calculateCosts({ quantity: 3.8 }).quantity, 3);
+});
+
+const validEntry = {
+  filamentPrice: "900", grams: "85", hours: "5", watts: "120", electricityRate: "8",
+  machineRate: "5", labour: "20", other: "10", failure: "5", margin: "35", quantity: "1"
+};
+
+test("accepts valid entries, including boundary values", () => {
+  assert.deepEqual(validateInput(validEntry), {});
+  assert.deepEqual(validateInput({ ...validEntry, grams: "0", failure: "100", margin: "99.9", other: "1000000000" }), {});
+});
+
+test("reports empty, negative, out-of-range and fractional entries", () => {
+  const errors = validateInput({ ...validEntry, grams: "", hours: "-1", failure: "101", margin: "150", watts: "1e308", quantity: "2.7" });
+  assert.deepEqual(Object.keys(errors).sort(), ["failure", "grams", "hours", "margin", "quantity", "watts"]);
+  assert.equal(errors.quantity, "Enter a whole number.");
+  assert.equal(validateInput({ ...validEntry, quantity: "0" }).quantity, "Must be 1 or more.");
 });

@@ -6,20 +6,47 @@
   const output = id => document.getElementById(id);
   const money = value => el.currency.value + value.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 
+  const fields = ids.filter(id => id !== "currency");
+  const resultIds = ["sellingPrice","materialCost","powerCost","machineCost","extrasCost","failureCost","totalCost","profit","marginLabel","batchCost","batchPrice","batchProfit","batchQuantity"];
+  const copyButton = output("copyQuote");
+  let announceTimer;
+
+  // Each field gets its own message element, linked for screen readers.
+  for (const id of fields) {
+    const message = document.createElement("span");
+    message.id = id + "Error";
+    message.className = "field-error";
+    message.hidden = true;
+    el[id].after(message);
+    // Keep the message out of the input's accessible name.
+    message.setAttribute("aria-hidden", "true");
+    el[id].setAttribute("aria-describedby", message.id);
+  }
+
+  // Announce one short summary after typing pauses, not the whole panel.
+  function announce(text) {
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => { output("announcement").textContent = text; }, 700);
+  }
+
   function calculate() {
-    const result = window.PrintCostMath.calculateCosts({
-      filamentPrice: el.filamentPrice.value,
-      grams: el.grams.value,
-      hours: el.hours.value,
-      watts: el.watts.value,
-      electricityRate: el.electricityRate.value,
-      machineRate: el.machineRate.value,
-      labour: el.labour.value,
-      other: el.other.value,
-      failure: el.failure.value,
-      margin: el.margin.value,
-      quantity: el.quantity.value
-    });
+    const values = Object.fromEntries(fields.map(id => [id, el[id].value]));
+    const errors = window.PrintCostMath.validateInput(values);
+    for (const id of fields) {
+      const message = output(id + "Error");
+      message.textContent = errors[id] || "";
+      message.hidden = !errors[id];
+      el[id].setAttribute("aria-invalid", String(Boolean(errors[id])));
+    }
+    const invalid = Object.keys(errors).length > 0;
+    copyButton.disabled = invalid;
+    output("copyStatus").textContent = invalid ? "Fix the highlighted fields to see an estimate." : "";
+    if (invalid) {
+      for (const id of resultIds) output(id).textContent = "—";
+      announce("Estimate unavailable. Fix the highlighted fields.");
+      return null;
+    }
+    const result = window.PrintCostMath.calculateCosts(values);
     output("sellingPrice").textContent = money(result.price);
     output("materialCost").textContent = money(result.material);
     output("powerCost").textContent = money(result.power);
@@ -33,18 +60,17 @@
     output("batchPrice").textContent = money(result.batchPrice);
     output("batchProfit").textContent = money(result.batchProfit);
     output("batchQuantity").textContent = result.quantity.toLocaleString();
+    announce("Suggested price per print " + money(result.price) + ", batch price " + money(result.batchPrice));
     return result;
   }
 
   form.addEventListener("input", calculate);
   form.addEventListener("change", calculate);
-  form.addEventListener("reset", () => setTimeout(() => {
-    output("copyStatus").textContent = "";
-    calculate();
-  }, 0));
+  form.addEventListener("reset", () => setTimeout(calculate, 0));
 
   document.getElementById("copyQuote").addEventListener("click", async () => {
     const result = calculate();
+    if (!result) return;
     const currency = el.currency.value;
     const quote = [
       "PrintCost estimate",

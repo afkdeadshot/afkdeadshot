@@ -11,6 +11,27 @@
     return Number.isFinite(parsed) ? Math.max(1, Math.floor(parsed)) : 1;
   }
 
+  // Upper bound for any entry; keeps results finite and readable.
+  const MAX_VALUE = 1e9;
+  const LIMITS = { failure: 100, margin: 99.9 };
+  const FIELDS = ["filamentPrice","grams","hours","watts","electricityRate","machineRate","labour","other","failure","margin","quantity"];
+
+  // Returns { fieldName: message } for every entry the user needs to correct.
+  function validateInput(input = {}) {
+    const errors = {};
+    for (const name of FIELDS) {
+      const raw = String(input[name] ?? "").trim();
+      const value = Number(raw);
+      const min = name === "quantity" ? 1 : 0;
+      const max = LIMITS[name] ?? MAX_VALUE;
+      if (raw === "" || !Number.isFinite(value)) errors[name] = "Enter a number.";
+      else if (value < min) errors[name] = `Must be ${min} or more.`;
+      else if (value > max) errors[name] = `Must be ${max.toLocaleString("en-US")} or less.`;
+      else if (name === "quantity" && !Number.isInteger(value)) errors[name] = "Enter a whole number.";
+    }
+    return errors;
+  }
+
   function calculateCosts(input = {}) {
     const grams = nonNegative(input.grams);
     const filamentPrice = nonNegative(input.filamentPrice);
@@ -52,8 +73,8 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { calculateCosts };
+    module.exports = { calculateCosts, validateInput };
   } else {
-    window.PrintCostMath = { calculateCosts };
+    window.PrintCostMath = { calculateCosts, validateInput };
   }
 })();
