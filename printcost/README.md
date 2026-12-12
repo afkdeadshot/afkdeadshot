@@ -32,6 +32,16 @@ The target margin is a share of the selling price, not a markup on cost. For exa
 
 This is an estimate, not a measurement. Actual printer power draw varies during a print. The machine hourly allowance is entered by the user and should reflect their own purchase price, expected service life and maintenance. Taxes, shipping, marketplace fees and local regulations are not automatically included; add them to other costs where appropriate. Currency selection changes the symbol only; it does not convert exchange rates.
 
+## Run the automated tests
+
+Install Node.js 20 or later, then run these commands from this folder:
+
+```bash
+node --test
+```
+
+The calculation engine is kept separate from the browser interface so its pricing rules can be tested without a browser. GitHub Actions runs the same tests on pushes and pull requests that change this project.
+
 ## Contributing
 
 Issues and pull requests are welcome. Please explain the problem or proposed change, include steps to reproduce bugs, and test the calculator in a current desktop and mobile browser. Keep changes dependency-free unless a dependency is clearly justified.
