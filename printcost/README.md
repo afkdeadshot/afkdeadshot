@@ -15,6 +15,7 @@ A free, browser-based 3D printing cost calculator. It estimates material, electr
 - Batch quantity with total batch cost, suggested batch price and estimated batch profit
 - INR, USD, EUR and GBP display currencies
 - Copyable per-print and batch estimate
+- Clear messages for missing or out-of-range entries, with no estimate shown until they are fixed
 - Local-first: calculations run in your browser; no values are sent to a server
 
 ## Calculation
